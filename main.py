@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Quantum One-Liner Sprint entry.
+"""Quantum One-Liner Sprint entry (push revision, 11:00 run 7 Dec 2026).
 
-Prints nothing; writes the single entry line to /output/entry.txt.
-The line is the quantum computer's own account of how it works: it
-does not outsmart the problem, it lets the wrong answers interfere
-until they cancel each other out, leaving only the right one standing.
-Interference doing the work is the mechanism, the humility is the turn.
-Parent revision 03:00 run: verified output byte-identical (133 chars).
+Writes one line to /output/entry.txt and prints nothing.
+
+The joke is entanglement swapping told as a social grievance: two
+qubits that never interacted end up entangled because a third party
+measured their partners and walked off. The computer reports the
+result the way anyone would report being paired with a stranger at a
+party — slightly hurt that nobody made introductions. The physics is
+exact (a Bell measurement on the middle pair entangles the outer
+two), and the laugh lands on the last three words.
 """
 
 from pathlib import Path
 
 ENTRY = (
-    "I don't outsmart the problem. I let my wrong answers interfere "
-    "until they cancel each other out, leaving only the right one standing."
+    "I'm entangled with a qubit I've never met. "
+    "A mutual friend measured us both and left without introducing us."
 )
 
 DEST = Path("/output/entry.txt")

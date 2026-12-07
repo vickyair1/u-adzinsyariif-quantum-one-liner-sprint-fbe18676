@@ -8,9 +8,9 @@ An entry for [make.fun's "Quantum One-Liner Sprint" bounty](https://make.fun/bou
 
 ## The line
 
-> I don't outsmart the problem. I let my wrong answers interfere until they cancel each other out, leaving only the right one standing.
+> I'm entangled with a qubit I've never met. A mutual friend measured us both and left without introducing us.
 
-The computer declines the genius framing and explains itself the way quantum algorithms actually work: amplitudes for wrong answers are arranged to interfere destructively while the right answer survives. The wit is the demotion — not smarter, just better at making mistakes cancel — in the machine's own curious voice, with no physics lecture attached.
+Entanglement swapping as a social grievance: a Bell measurement on the middle pair leaves two qubits that never interacted entangled with each other. The computer reports it the way anyone would report being paired with a stranger — the physics is exact, and the laugh lands on the missing introduction.
 
 ## How it works
 
@@ -24,5 +24,5 @@ cat /output/entry.txt
 ## Files
 
 - `main.py` — the entry program
-- `entry.txt` — the line itself (133 characters)
+- `entry.txt` — the line itself (108 characters)
 - `LICENSE` — MIT
