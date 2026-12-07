@@ -1,39 +1,36 @@
-#!/usr/bin/env python3
-"""Quantum One-Liner Sprint entry (push revision, 11:00 run 7 Dec 2026).
+"""A one-liner about entanglement swapping, framed as a social complaint.
 
-Writes one line to /output/entry.txt and prints nothing.
-
-The joke is entanglement swapping told as a social grievance: two
-qubits that never interacted end up entangled because a third party
-measured their partners and walked off. The computer reports the
-result the way anyone would report being paired with a stranger at a
-party — slightly hurt that nobody made introductions. The physics is
-exact (a Bell measurement on the middle pair entangles the outer
-two), and the laugh lands on the last three words.
+Entanglement swapping lets two qubits end up entangled even though they
+have never interacted directly. A third party performs a joint measurement
+on their respective partners, and that measurement leaves the two distant
+qubits sharing a correlated state. This entry retells that setup as an
+awkward social situation: the speaker is now bound to a complete stranger,
+the mutual friend who created the connection has already left, and the
+punchline lands on the final grievance that nobody bothered to introduce
+them.
 """
 
 from pathlib import Path
 
-ENTRY = (
-    "I'm entangled with a qubit I've never met. "
-    "A mutual friend measured us both and left without introducing us."
-)
 
-DEST = Path("/output/entry.txt")
+ENTRY = "I'm entangled with a qubit I've never met. A mutual friend measured us both and left without introducing us."
+DESTINATION = Path("/output/entry.txt")
 
 
-def check_gate(text: str) -> None:
-    """Mirror the sealed gate locally so a bad line fails here first."""
+def validate(text: str) -> None:
+    """Raise ValueError unless text is a clean single line of 1-280 chars."""
     if not 1 <= len(text) <= 280:
-        raise ValueError(f"entry must be 1-280 characters, got {len(text)}")
-    if text.strip() != text or "\n" in text or "\r" in text:
-        raise ValueError("entry must be one clean line with no padding")
+        raise ValueError("entry must be between 1 and 280 characters")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
 
 
 def main() -> None:
-    check_gate(ENTRY)
-    DEST.parent.mkdir(parents=True, exist_ok=True)
-    DEST.write_text(ENTRY, encoding="utf-8", newline="")
+    validate(ENTRY)
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
